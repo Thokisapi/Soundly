@@ -31,8 +31,8 @@
                 <span>Song</span>
                 <span>Artist</span>
                 <span>Album</span>
+                <span>Genre</span>
                 <span>Release date</span>
-                <span>Duration</span>
                 <span>Cover</span>
                 <span>Action</span>
             </div>
@@ -41,10 +41,10 @@
             {
                 <div class="song-row" role="row">
                     <span>@song.Title</span>
-                    <span>@song.Artist</span>
+                    <span>@string.Join(", ", song.Artists.Select(artist => artist.Name))</span>
                     <span>@song.Album</span>
+                    <span>@string.Join(", ", song.Genres.Select(genre => genre.Name))</span>
                     <span>@song.ReleaseDate.ToString("dd-MM-yyyy")</span>
-                    <span>4:59</span>
                     <span><span class="cover-placeholder small-cover">NCS</span></span>
                     <span class="row-actions"><button type="button" aria-label="Play song">o</button><button type="button" aria-label="More actions">o</button></span>
                 </div>

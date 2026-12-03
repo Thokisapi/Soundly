@@ -13,16 +13,35 @@ public class SongService
         
     }
 
-    public int CreateSong(string title, string artist, string album, string genre, DateOnly releaseDate)
+    public int CreateSong(
+        string title,
+        string artistNames,
+        string album,
+        string genreNames,
+        DateOnly releaseDate)
     {
-        var song = new Song
-        {
-            Title = title,
-            Artist = artist,
-            Album = album,
-            Genre = genre,
-            ReleaseDate = releaseDate
-        };
+        var artists = artistNames
+            .Split(
+                new[] { '\r', '\n' },
+                StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .Select(name => new Artist(name))
+            .ToList();
+
+        var genres = genreNames
+            .Split(
+                new[] { '\r', '\n' },
+                StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .Select(name => new Genre(name))
+            .ToList();
+
+        var song = new Song(
+            title,
+            artists,
+            album,
+            genres,
+            releaseDate);
+
         return _songRepository.CreateSong(song);
     }
 

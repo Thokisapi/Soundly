@@ -44,15 +44,13 @@ public class UserRepository : IUserRepository
         if (!reader.Read())
         {
             return null;
-        }
-
-        return new User
-        {
-            Id = reader.GetInt32(reader.GetOrdinal("id")),
-            Username = reader.GetString(reader.GetOrdinal("username")),
-            Email = reader.GetString(reader.GetOrdinal("email")),
-            HashedPassword = reader.GetString(reader.GetOrdinal("hashed_password")),
-            Role = reader.GetString(reader.GetOrdinal("role"))
-        };
+        }   
+        //returns new user as object with the data from the database
+        return User.Restore(
+            reader.GetInt32(reader.GetOrdinal("id")),
+            reader.GetString(reader.GetOrdinal("username")),
+            reader.GetString(reader.GetOrdinal("email")),
+            reader.GetString(reader.GetOrdinal("hashed_password")),
+            reader.GetString(reader.GetOrdinal("role")));
     }
 }
