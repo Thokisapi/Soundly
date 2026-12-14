@@ -16,9 +16,9 @@
     </div>
 
     <div>
-        <label asp-for="Artist"></label>
-        <input asp-for="Artist" />
-        <span asp-validation-for="Artist"></span>
+        <label asp-for="ArtistNames">Artists (one per line)</label>
+        <textarea asp-for="ArtistNames" rows="4"></textarea>
+        <span asp-validation-for="ArtistNames"></span>
     </div>
 
     <div>
@@ -28,9 +28,9 @@
     </div>
 
     <div>
-        <label asp-for="Genre"></label>
-        <input asp-for="Genre" />
-        <span asp-validation-for="Genre"></span>
+        <label asp-for="GenreNames">Genres (one per line)</label>
+        <textarea asp-for="GenreNames" rows="4"></textarea>
+        <span asp-validation-for="GenreNames"></span>
     </div>
 
     <div>

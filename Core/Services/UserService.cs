@@ -19,30 +19,16 @@ public class UserService
 
     public void RegisterUser(string username, string email, string password)
     {
-        var user = new User
-        {
-            Username = username,
-            Email = email,
-            Role = "user"
-        };
-        user.HashedPassword = _passwordHasher.HashPassword(user, password);
+        var user = new User(username, email);
+        user.SetPassword(password, _passwordHasher);
         _userRepository.CreateUser(user);
     }
 
     public User? Login(string email, string password)
     {
         var user = _userRepository.GetUserByEmail(email);
-        if (user is null)
-        {
-            return null;
-        }
 
-        var result = _passwordHasher.VerifyHashedPassword(
-            user,
-            user.HashedPassword,
-            password);
-
-        if (result == PasswordVerificationResult.Failed)
+        if (user is null || !user.VerifyPassword(password, _passwordHasher))
         {
             return null;
         }

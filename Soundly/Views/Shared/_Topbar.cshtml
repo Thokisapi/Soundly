@@ -1,0 +1,12 @@
+<header class="topbar">
+    <a class="icon-button home-button" asp-controller="Home" asp-action="Index" aria-label="Home">⌂</a>
+    <label class="search-box">
+        <span class="sr-only">Search songs, playlists and artists</span>
+        <input type="search" placeholder="Search for songs playlists artists" />
+    </label>
+    <a class="icon-button add-button" asp-controller="Songs" asp-action="Create" aria-label="Add song">+</a>
+    <button class="avatar" type="button" aria-label="Profile">T</button>
+    <form asp-controller="User" asp-action="Logout" method="post">
+        <button class="avatar" type="submit" aria-label="Logout">⎋</button>
+    </form>
+</header>

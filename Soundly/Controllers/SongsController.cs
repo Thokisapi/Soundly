@@ -35,9 +35,9 @@ public class SongsController : Controller
 
         _songService.CreateSong(
             model.Title,
-            model.Artist,
+            model.ArtistNames,
             model.Album,
-            model.Genre,
+            model.GenreNames,
             model.ReleaseDate);
 
         return RedirectToAction(nameof(Create));
@@ -54,9 +54,9 @@ public class SongsController : Controller
 
         var songId = _songService.CreateSong(
             model.Title,
-            model.Artist,
+            model.ArtistNames,
             model.Album,
-            model.Genre,
+            model.GenreNames,
             model.ReleaseDate);
 
         return Ok(new
