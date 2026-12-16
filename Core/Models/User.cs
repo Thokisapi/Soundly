@@ -4,14 +4,12 @@ namespace Core.Models;
 public class User
 {
     public const string UserRole = "user";
-    public const string AdminRole = "admin";
     private const int MinPasswordLength = 6;
     
-    public bool IsAdmin => Role == "admin";
     public int Id { get; private set; }
-    public string Username { get; private set; } = string.Empty;
-    public string Email { get; private set; } = string.Empty;
-    public string HashedPassword { get; private set; } = string.Empty;
+    public string Username { get; private set; }
+    public string Email { get; private set; } 
+    public string HashedPassword { get; private set; }
     public string Role { get; private set; } 
     
     public User(string username, string email)

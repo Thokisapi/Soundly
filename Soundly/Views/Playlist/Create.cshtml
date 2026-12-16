@@ -1,0 +1,24 @@
+@model Soundly.Models.PlaylistViewModel
+
+@{
+    ViewData["Title"] = "Create playlist";
+}
+
+<h1>Create playlist</h1>
+
+@if (TempData["PlaylistCreated"] is string confirmation)
+{
+    <p role="status">@confirmation</p>
+}
+
+<form asp-controller="Playlist" asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly"></div>
+
+    <div>
+        <label asp-for="Name"></label>
+        <input asp-for="Name" />
+        <span asp-validation-for="Name"></span>
+    </div>
+
+    <button type="submit">Create playlist</button>
+</form>

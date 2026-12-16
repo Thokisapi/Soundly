@@ -12,11 +12,13 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 
 // Add services to the container.
 builder.Services.AddScoped<SongService>();
+builder.Services.AddScoped<PlaylistService>();
 builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 builder.Services.AddScoped<UserService>();
 
 //Add repositories to the container
 builder.Services.AddSingleton<ISongRepository>(new SongRepository(connectionString));
+builder.Services.AddSingleton<IPlaylistRepository>(new PlaylistRepository(connectionString));
 builder.Services.AddSingleton<IUserRepository>(new UserRepository(connectionString));
 
 builder.Services.AddControllersWithViews();

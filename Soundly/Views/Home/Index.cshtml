@@ -1,30 +1,14 @@
-@model IReadOnlyList<Song>
+@model Soundly.Models.LibraryViewModel
 
 @{
     ViewData["Title"] = "Library";
 }
 
 <main class="app-shell">
-    <aside class="sidebar">
-        <div class="brand-mark" aria-hidden="true">S</div>
-        <h1>Manage</h1>
-        <a class="sidebar-link active" href="/">Library</a>
-        <a class="sidebar-link" asp-controller="Songs" asp-action="Create">Add song</a>
-    </aside>
+    <partial name="_Sidebar" model="Model.Playlists" />
 
     <section class="library-panel">
-        <header class="topbar">
-            <button class="icon-button home-button" type="button" aria-label="Home">⌂</button>
-            <label class="search-box">
-                <span class="sr-only">Search songs, playlists and artists</span>
-                <input type="search" placeholder="Search for songs playlists artists" />
-            </label>
-            <a class="icon-button add-button" asp-controller="Songs" asp-action="Create" aria-label="Add song">+</a>
-            <button class="avatar" type="button" aria-label="Profile">T</button>
-            <form asp-controller="User" asp-action="Logout" method="post">
-                <button class="avatar" type="submit" aria-label="Logout">⎋</button>
-            </form>
-        </header>
+        <partial name="_Topbar" />
 
         <div class="song-table" role="table" aria-label="Songs">
             <div class="song-header" role="row">
@@ -37,7 +21,7 @@
                 <span>Action</span>
             </div>
 
-            @foreach (var song in Model)
+            @foreach (var song in Model.Songs)
             {
                 <div class="song-row" role="row">
                     <span>@song.Title</span>
